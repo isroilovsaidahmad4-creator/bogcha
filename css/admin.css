@@ -1,0 +1,6 @@
+
+.auth{max-width:440px;margin:60px auto}
+.admin-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.mini{padding:6px 14px;font-size:.85rem;border-radius:12px;border:0;cursor:pointer;background:var(--a4);color:#fff;font-weight:800;margin:2px}
+.mini.del{background:#ef476f}
+.admin-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
