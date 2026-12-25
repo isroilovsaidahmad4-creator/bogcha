@@ -1,4 +1,3 @@
-// Mavzu + navigatsiya + sahifa render
 (function(){let th='light';try{th=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}document.documentElement.dataset.theme=th})();
 const PAGES=[['index.html','Bosh sahifa'],['bogchalar.html','Bog‘chalar'],['solishtirish.html','Solishtirish'],['narxlar.html','Narxlar'],['ovqatlanish.html','Ovqat'],['davomat.html','Davomat'],['sharhlar.html','Sharhlar'],['faktlar.html','100 fakt'],['statistika.html','Statistika'],['ko-mak.html','Ko‘proq']];
 function nav(){
@@ -7,8 +6,12 @@ function nav(){
  document.body.insertAdjacentHTML('beforeend','<footer>© 2026 BogchaPremium • Toshkent xususiy bog‘chalari — ota-onalar uchun qo‘llanma</footer>');
  document.getElementById('tgl').onclick=()=>{const t=document.documentElement.dataset.theme=='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}};
  const bg=document.getElementById('burger'),mn=document.getElementById('mnav');
- bg.onclick=()=>{mn.classList.toggle('open');bg.textContent=mn.classList.contains('open')?'✕':'☰'};
- mn.addEventListener('click',e=>{if(e.target.tagName==='A'){mn.classList.remove('open');bg.textContent='☰'}});
+ if(!bg||!mn)return;
+ const closeM=()=>{mn.classList.remove('open');bg.textContent='☰';document.body.style.overflow=''};
+ bg.onclick=()=>{const o=mn.classList.toggle('open');bg.textContent=o?'✕':'☰';document.body.style.overflow=o?'hidden':''};
+ mn.addEventListener('click',e=>{if(e.target.closest('a'))closeM()});
+ addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+ addEventListener('resize',()=>{if(innerWidth>900)closeM()});
 }
 const $=s=>document.querySelector(s);
 const sc=x=>Object.values(x.f||{}).filter(v=>v===1).length;
@@ -107,4 +110,3 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  try{window.initTilt&&initTilt();}catch(e){}
 });
-

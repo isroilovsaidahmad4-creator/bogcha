@@ -20,48 +20,55 @@ td:first-child{border-radius:14px 0 0 14px;font-weight:800}td:last-child{border-
 .scroll{overflow-x:auto}
 
 /* ===== MOBILE: ideal telefon dizayni ===== */
+/* ===== MOBILE: ideal telefon dizayni ===== */
 #burger{display:none}
 @media(max-width:900px){
- #burger{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:0;font-size:1.3rem;cursor:pointer;background:var(--card);box-shadow:0 4px 12px var(--sh);flex:none}
- .bar .wrap{flex-wrap:nowrap;gap:8px}
- .bar .logo{font-size:1.2rem;margin-right:auto;white-space:nowrap}
- .bar nav{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;flex-wrap:nowrap;gap:6px;background:var(--bar);backdrop-filter:blur(14px);border-bottom:2px solid var(--bd);padding:12px 16px 16px;box-shadow:0 20px 30px rgba(0,0,0,.12)}
- .bar nav.open{display:flex;overflow:visible}
- .bar nav a{padding:13px 16px;font-size:1rem;border-radius:16px;text-align:center;background:color-mix(in srgb,var(--card) 72%,transparent);white-space:normal}
- section{padding:36px 0}
+ #burger{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;font-size:1.25rem;cursor:pointer;background:var(--card);box-shadow:0 4px 12px var(--sh);flex:none;color:var(--tx)}
+ .bar .wrap{flex-wrap:nowrap;gap:8px;padding-top:8px;padding-bottom:8px}
+ .bar .logo{font-size:1.15rem;margin-right:auto;white-space:nowrap;padding:6px 0}
+ .bar .btn{padding:10px 16px;font-size:.88rem;white-space:nowrap;flex:none}
+ #tgl{flex:none}
+ .bar nav{position:absolute;top:100%;left:10px;right:10px;display:none;flex-direction:column;flex-wrap:nowrap;gap:6px;background:var(--card);border:2px solid var(--bd);border-top:0;padding:12px 12px 14px;border-radius:0 0 22px 22px;box-shadow:0 26px 44px rgba(0,0,0,.2);max-height:calc(100dvh - 76px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+ .bar nav.open{display:flex}
+ .bar nav a{padding:13px 16px;font-size:1rem;border-radius:14px;text-align:center;font-weight:800;background:color-mix(in srgb,var(--bd) 30%,transparent);white-space:normal}
+ .bar nav a.on{background:var(--a3);color:#fff}
+ section{padding:32px 0}
  .wrap{padding-left:16px;padding-right:16px}
- .hero{padding:30px 0;gap:20px}
- .hero p{font-size:1rem}
- .grid{gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
- .card{padding:16px}
- .card .art{height:110px;font-size:3rem}
- .stats{grid-template-columns:repeat(2,1fr);gap:12px}
- .stat{padding:16px}
- .stat b{font-size:1.8rem}
+ h2{margin-bottom:.8rem}
+ .grid{gap:14px}
+ .card{padding:16px;border-radius:22px;overflow-wrap:anywhere}
+ .card .art{height:120px;font-size:3.4rem;margin-bottom:10px}
+ .stats{grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0}
+ .stat{padding:14px 8px;border-radius:18px}
+ .stat b{font-size:1.7rem}
  .tools{gap:10px}
- .tools>*{flex:1 1 140px;min-width:140px}
- .btn{padding:12px 22px}
- .scene{height:250px}
- .cube i{font-size:3.2rem}
- .att{height:150px;padding:12px}
- .att .bar span{font-size:.75rem}
- .blob{width:180px!important;height:180px!important;opacity:.22}
+ .tools>*{flex:1 1 150px;min-width:0}
  .scroll{-webkit-overflow-scrolling:touch}
- .dh{padding:20px 0}
- .info{grid-template-columns:repeat(2,1fr);gap:10px}
- .form{gap:10px}
- th,td{padding:10px 12px}
- footer{padding:28px 16px;font-size:.9rem}
+ th,td{padding:10px 12px;font-size:.92rem}
+ .blob{opacity:.22}
+ .hero{padding:26px 0 34px;gap:10px}
+ .hero p{font-size:1rem;margin-bottom:18px}
+ .scene{height:240px;transform:scale(.85)}
+ .cube i{font-size:3.6rem}
+ .bar2{min-width:70px}
+ .b3d{height:18px}
 }
-@media(max-width:480px){
- h1{font-size:clamp(1.8rem,8vw,4rem)}
- h2{font-size:clamp(1.35rem,6vw,2.4rem)}
- .hero .btn{width:100%;text-align:center}
- .row>*{min-width:100%}
- .box{padding:24px;width:min(420px,94vw)}
- .cmpsel select{min-width:100%;flex:1 1 100%}
+@media(max-width:560px){
+ .grid{grid-template-columns:1fr}
+ .hero .btn{width:100%;text-align:center;margin:6px 0}
+ .tools>input,.tools>select{flex-basis:100%}
+ .tools .cs{flex-basis:100%}
+ .box{padding:24px 18px;width:min(420px,94vw)}
+ .auth{margin:30px auto}
+}
+@media(max-width:400px){
+ .bar .logo{font-size:1rem}
+ .bar .btn{padding:8px 12px;font-size:.8rem}
+ #tgl,#burger{width:40px;height:40px;font-size:1.1rem}
+ .stat b{font-size:1.45rem}
 }
 @media(hover:none){
  .card:hover .art{animation:none}
  .card:hover{transform:none}
+ .card:hover::after{opacity:0}
 }
