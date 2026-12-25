@@ -3,9 +3,12 @@
 const PAGES=[['index.html','Bosh sahifa'],['bogchalar.html','Bog‘chalar'],['solishtirish.html','Solishtirish'],['narxlar.html','Narxlar'],['ovqatlanish.html','Ovqat'],['davomat.html','Davomat'],['sharhlar.html','Sharhlar'],['faktlar.html','100 fakt'],['statistika.html','Statistika'],['ko-mak.html','Ko‘proq']];
 function nav(){
  const cur=location.pathname.split('/').pop()||'index.html',u=sessionStorage.getItem('user');
- document.body.insertAdjacentHTML('afterbegin',`<header class="bar"><div class="wrap"><a class="logo" href="index.html">🏠 BogchaPremium</a><nav>${PAGES.map(p=>`<a class="${p[0]==cur?'on':''}" href="${p[0]}">${p[1]}</a>`).join('')}</nav><a class="btn" href="${u?(sessionStorage.getItem('role')=='admin'?'admin.html':'profil.html'):'login.html'}">${u?'Kabinet':'Kirish'}</a><button id="tgl" aria-label="Mavzu">🌓</button></div></header><div class="blob" style="width:300px;height:300px;background:var(--a1);top:10%;left:-80px"></div><div class="blob" style="width:260px;height:260px;background:var(--a3);bottom:5%;right:-60px"></div>`);
+ document.body.insertAdjacentHTML('afterbegin',`<header class="bar"><div class="wrap"><a class="logo" href="index.html">🏠 BogchaPremium</a><nav id="mnav">${PAGES.map(p=>`<a class="${p[0]==cur?'on':''}" href="${p[0]}">${p[1]}</a>`).join('')}</nav><a class="btn" href="${u?(sessionStorage.getItem('role')=='admin'?'admin.html':'profil.html'):'login.html'}">${u?'Kabinet':'Kirish'}</a><button id="tgl" aria-label="Mavzu">🌓</button><button id="burger" aria-label="Menyu">☰</button></div></header><div class="blob" style="width:300px;height:300px;background:var(--a1);top:10%;left:-80px"></div><div class="blob" style="width:260px;height:260px;background:var(--a3);bottom:5%;right:-60px"></div>`);
  document.body.insertAdjacentHTML('beforeend','<footer>© 2026 BogchaPremium • Toshkent xususiy bog‘chalari — ota-onalar uchun qo‘llanma</footer>');
  document.getElementById('tgl').onclick=()=>{const t=document.documentElement.dataset.theme=='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}};
+ const bg=document.getElementById('burger'),mn=document.getElementById('mnav');
+ bg.onclick=()=>{mn.classList.toggle('open');bg.textContent=mn.classList.contains('open')?'✕':'☰'};
+ mn.addEventListener('click',e=>{if(e.target.tagName==='A'){mn.classList.remove('open');bg.textContent='☰'}});
 }
 const $=s=>document.querySelector(s);
 const sc=x=>Object.values(x.f||{}).filter(v=>v===1).length;
