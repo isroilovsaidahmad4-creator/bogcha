@@ -52,3 +52,5 @@ body{animation:enter .45s ease-out}
 .b3d{height:22px;border-radius:12px;box-shadow:0 8px 0 var(--bd),0 16px 20px var(--sh);transform:perspective(600px) rotateX(18deg)}
 .b3d i{background:linear-gradient(90deg,#06d6a0,var(--a3),var(--a4));box-shadow:inset 0 -6px 0 #0003;transition:width 1.2s}
 .badge.p{box-shadow:0 3px 0 #0003}
+canvas { display: block; }
+#three-d-container { perspective: 1000px; will-change: transform; }

@@ -55,3 +55,15 @@ document.addEventListener('DOMContentLoaded',()=>{
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
  document.querySelectorAll('section h2,.stats').forEach(el=>{el.classList.add('rv');io.observe(el)});
 });
+const textureLoader = new THREE.TextureLoader();
+const logoTexture = textureLoader.load('img/Логотип Bog\'chaTop с детьми и домиком.png');
+// Silliq aylanish (60 FPS ga mos)
+let clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  cube.rotation.y = t * 0.4;                 // sekin, silliq aylanish
+  cube.rotation.x = Math.sin(t * 0.6) * 0.2; // yumshoq tebranish
+  renderer.render(scene, camera);
+}
+animate();
